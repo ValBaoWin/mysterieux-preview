@@ -7,6 +7,7 @@ const Bag = {
   items() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } },
   save(items) { localStorage.setItem(KEY, JSON.stringify(items)); render(); },
   add(item, qty = 1) {
+    track('add_to_cart', { currency: 'USD', value: item.price * qty, items: [gaItem(item, qty)] });
     const items = this.items();
     const existing = items.find(i => i.id === item.id);
     if (existing) existing.qty = Math.min(existing.qty + qty, 10);
@@ -19,7 +20,26 @@ const Bag = {
   checkoutUrl(items = this.items()) {
     return `${STORE}/cart/${items.map(i => `${i.id}:${i.qty}`).join(',')}`;
   },
+  // Sends the begin_checkout event, then opens Shopify checkout (waits at most 600ms for analytics).
+  checkout(items = this.items()) {
+    const url = this.checkoutUrl(items);
+    let gone = false;
+    const go = () => { if (!gone) { gone = true; location.href = url; } };
+    const sent = track('begin_checkout', {
+      currency: 'USD',
+      value: items.reduce((s, i) => s + (i.price || 0) * i.qty, 0),
+      items: items.map(i => gaItem(i, i.qty)),
+      event_callback: go,
+    });
+    if (!sent) go(); else setTimeout(go, 600);
+  },
 };
+
+function gaItem(i, qty) {
+  return { item_id: String(i.id), item_name: i.title, item_variant: i.variant, price: i.price, quantity: qty, item_brand: 'Mystérieux' };
+}
+// analytics.js defines track(); keep the cart working if it is missing.
+window.track = window.track || function () {};
 
 const money = n => `$${Number(n).toFixed(Number(n) % 1 ? 2 : 0)}`;
 
@@ -77,7 +97,7 @@ document.addEventListener('click', e => {
     const item = Bag.items().find(i => i.id === id);
     if (item) Bag.setQty(id, Math.min(item.qty + Number(q.dataset.d), 10));
   }
-  if (e.target.closest('.bag-checkout')) location.href = Bag.checkoutUrl();
+  if (e.target.closest('.bag-checkout')) Bag.checkout();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleBag(false); });
 window.addEventListener('storage', render);
