@@ -268,15 +268,27 @@
   @media (max-width:900px){.svc{grid-template-columns:1fr}}
   /* reviews */
   .reviews{background:var(--paper);border-top:1px solid var(--rule)}
-  .rev-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.4vw,20px)}
-  .rev{display:flex;flex-direction:column;justify-content:space-between;gap:22px;border:1px solid var(--rule);padding:24px 22px;background:#fff}
+  .rev-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px);min-height:260px}
+  .rev{display:flex;flex-direction:column;justify-content:space-between;gap:22px;border:1px solid var(--rule);padding:26px 24px;background:#fff;
+    transition:opacity .5s ease,transform .5s ease}
+  .rev[hidden]{display:none}
+  .rev.fade{opacity:0;transform:translateY(8px)}
   .rev .stars{color:var(--cobalt);letter-spacing:.12em;font-size:13px}
-  .rev q{display:block;font-family:var(--serif);font-size:clamp(21px,1.7vw,26px);line-height:1.15;margin-top:12px;quotes:"“" "”"}
+  .rev q{display:block;font-family:var(--serif);font-size:clamp(22px,1.9vw,30px);line-height:1.15;margin-top:12px;quotes:"“" "”"}
   .rev footer{font-size:13px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:12px}
   .rev footer b{display:block;color:var(--ink);font-weight:600}
+  .rev footer b span{font-weight:400;color:var(--ink-soft)}
   .rev footer a{border-bottom:1px solid var(--rule)}
-  .rev-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  @media (max-width:1100px){.rev-rail{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(260px,78vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.rev{scroll-snap-align:start}}
+  .rev-ctrl{display:flex;align-items:center;gap:10px;margin-top:22px}
+  .rev-ctrl button{border:1px solid var(--rule);background:transparent;height:38px;min-width:38px;padding:0 12px;cursor:pointer;font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .rev-ctrl button:hover{border-color:var(--ink)}
+  .rev-dots{display:flex;gap:6px;margin:0 6px}
+  .rev-dots button{height:8px;min-width:8px;width:8px;padding:0;border-radius:50%;background:var(--rule);border:0}
+  .rev-dots button[aria-selected="true"]{background:var(--cobalt);width:22px;border-radius:4px}
+  .rev-pause{margin-left:auto}
+  .rev-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  @media (max-width:1000px){.rev-rail{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.rev-rail{grid-template-columns:1fr;min-height:230px}}
 </style>
 </head>
 <body>
@@ -493,12 +505,21 @@
     </div>
     <a class="btn" href="https://getsquire.com/booking/book/mysterieux-san-jose" target="_blank" rel="noopener">Book your cut</a>
   </div>
-  <div class="rev-rail reveal">
-    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Matty did a fantastic job with my hair today!</q></div><footer><b>Trevor N. <span style="font-weight:400;color:var(--ink-soft)">· with Matty</span></b><a href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener nofollow">Yelp · Sept 2026</a></footer></figure>
-    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Rod and Daniel are as good as it gets.</q></div><footer><b>Sean M. <span style="font-weight:400;color:var(--ink-soft)">· with Rod &amp; Daniel</span></b><a href="https://reviews.birdeye.com/mystrieux-brand-170193385420182" target="_blank" rel="noopener nofollow">Online review · 2026</a></footer></figure>
-    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>My barber was Jolan and his attention to detail was impeccable.</q></div><footer><b>Verified customer <span style="font-weight:400;color:var(--ink-soft)">· with Jolan</span></b><a href="https://www.loc8nearme.com/california/san-jose/myst-rieux-brand/5023165/" target="_blank" rel="noopener nofollow">Online review · July 2024</a></footer></figure>
-    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Rod is immensely talented and detail oriented.</q></div><footer><b>Evan Y. <span style="font-weight:400;color:var(--ink-soft)">· with Rod</span></b><a href="https://www.chamberofcommerce.com/business-directory/california/san-jose/barber-shop/2013480552-mysterieux-brand" target="_blank" rel="noopener nofollow">Online review</a></footer></figure>
-    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>If you want a proper fade he is the guy to go to.</q></div><footer><b>Verified customer <span style="font-weight:400;color:var(--ink-soft)">· with Rod</span></b><a href="https://usa-services.worldorgs.com/catalog/san-jose/barber-shop/mystrieux-brand" target="_blank" rel="noopener nofollow">Online review</a></footer></figure>
+  <div class="rev-rail reveal" aria-roledescription="carousel" aria-label="Client reviews" aria-live="polite">
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Matty did a fantastic job with my hair today!</q></div><footer><b>Trevor N. <span>· with Matty</span></b><a href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener nofollow">Yelp · Sept 2026</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Her cuts are so good they singlehandedly started my dating life.</q></div><footer><b>Vincent L. <span>· with Katrina</span></b><a href="https://reviews.birdeye.com/mystrieux-brand-170193385420182" target="_blank" rel="noopener nofollow">Google review</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>You absolutely need to ask for Andrew Rego when you get a cut here!!!</q></div><footer><b>Yelp reviewer <span>· with Andrew</span></b><a href="https://local.yahoo.com/info-212513271-mystrieux-brand-san-jose/" target="_blank" rel="noopener nofollow">Yelp</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>My barber was Jolan and his attention to detail was impeccable.</q></div><footer><b>Verified customer <span>· with Jolan</span></b><a href="https://www.loc8nearme.com/california/san-jose/myst-rieux-brand/5023165/" target="_blank" rel="noopener nofollow">Online review · July 2024</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Rod is immensely talented and detail oriented.</q></div><footer><b>Evan Y. <span>· with Rod</span></b><a href="https://www.chamberofcommerce.com/business-directory/california/san-jose/barber-shop/2013480552-mysterieux-brand" target="_blank" rel="noopener nofollow">Google review</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>I always get compliments after I get a fade done here.</q></div><footer><b>Yelp reviewer <span>· with Rod</span></b><a href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener nofollow">Yelp</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Best barber in the bay.</q></div><footer><b>Squire client <span>· Verified booking</span></b><a href="https://getsquire.com/discover/barbershop/mysterieux-san-jose" target="_blank" rel="noopener nofollow">Squire</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>If you want a proper fade he is the guy to go to.</q></div><footer><b>Verified customer <span>· with Rod</span></b><a href="https://usa-services.worldorgs.com/catalog/san-jose/barber-shop/mystrieux-brand" target="_blank" rel="noopener nofollow">Online review</a></footer></figure>
+  </div>
+  <div class="rev-ctrl reveal">
+    <button type="button" class="rev-prev" aria-label="Previous reviews">←</button>
+    <div class="rev-dots" role="tablist"></div>
+    <button type="button" class="rev-next" aria-label="Next reviews">→</button>
+    <button type="button" class="rev-pause" aria-label="Pause rotation">Pause</button>
   </div>
   <div class="rev-links reveal">
     <a class="btn line" href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener">Read all reviews on Yelp ↗</a>
@@ -673,6 +694,66 @@
   if (!location.hash) window.scrollTo(0, 0);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<script>
+  // Reviews rotator: shows 3 / 2 / 1 cards depending on width, advances every 6s,
+  // pauses on hover, focus, tab hidden, or the Pause button; swipe on phones.
+  (function () {
+    const rail = document.querySelector('.rev-rail'); if (!rail) return;
+    const cards = [...rail.querySelectorAll('.rev')];
+    const dots = document.querySelector('.rev-dots');
+    const pauseBtn = document.querySelector('.rev-pause');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let page = 0, timer = null, userPaused = reduce, hovering = false;
+    const perPage = () => innerWidth <= 640 ? 1 : innerWidth <= 1000 ? 2 : 3;
+    const pages = () => Math.ceil(cards.length / perPage());
+
+    function show(p, animate = true) {
+      const n = perPage(), total = pages();
+      page = (p + total) % total;
+      const start = page * n;
+      // last page wraps around so it is always full
+      const visible = new Set(Array.from({ length: n }, (_, i) => (start + i) % cards.length));
+      const swap = () => {
+        cards.forEach((c, i) => { const v = visible.has(i); if (v && c.hidden && animate) c.classList.add('fade'); c.hidden = !v; });
+        requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach(c => c.classList.remove('fade'))));
+      };
+      if (animate && !reduce) { cards.forEach(c => !c.hidden && c.classList.add('fade')); setTimeout(swap, 350); }
+      else swap();
+      dots.innerHTML = Array.from({ length: total }, (_, i) =>
+        `<button type="button" role="tab" aria-label="Reviews page ${i + 1}" aria-selected="${i === page}" data-p="${i}"></button>`).join('');
+    }
+    function schedule() {
+      clearInterval(timer);
+      if (!userPaused && !hovering && !document.hidden) timer = setInterval(() => show(page + 1), 6000);
+    }
+    document.querySelector('.rev-next').onclick = () => { show(page + 1); schedule(); };
+    document.querySelector('.rev-prev').onclick = () => { show(page - 1); schedule(); };
+    dots.onclick = e => { const b = e.target.closest('[data-p]'); if (b) { show(+b.dataset.p); schedule(); } };
+    pauseBtn.onclick = () => {
+      userPaused = !userPaused;
+      pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Play rotation' : 'Pause rotation');
+      schedule();
+    };
+    if (reduce) { pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-label', 'Play rotation'); }
+    rail.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+    rail.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+    rail.addEventListener('focusin', () => { hovering = true; schedule(); });
+    rail.addEventListener('focusout', () => { hovering = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    let x0 = null;
+    rail.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    rail.addEventListener('touchend', e => {
+      if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(page + (dx < 0 ? 1 : -1)); schedule(); }
+    });
+    let lastN = perPage();
+    addEventListener('resize', () => { if (perPage() !== lastN) { lastN = perPage(); show(0, false); } });
+    // start on a random page so returning visitors see different reviews
+    show(Math.floor(Math.random() * pages()), false);
+    schedule();
+  })();
 </script>
 </body>
 </html>
