@@ -44,6 +44,8 @@ const GA_ID = 'G-XXXXXXXXXX';
       track('call_click', { transport_type: 'beacon' });
     } else if (href.includes('maps.google')) {
       track('directions_click', { transport_type: 'beacon' });
+    } else if (href.includes('yelp.com') || href.includes('google.com/maps/search')) {
+      track('reviews_click', { site: href.includes('yelp') ? 'yelp' : 'google', transport_type: 'beacon' });
     } else if (href.includes('instagram.com')) {
       track('instagram_click', { account: href.split('instagram.com/')[1].replace(/\/$/, ''), transport_type: 'beacon' });
     }

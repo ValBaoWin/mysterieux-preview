@@ -58,6 +58,7 @@
       "sameAs": [
         "https://www.instagram.com/mysterieux.dtsj/",
         "https://www.instagram.com/mysterieux.brand/",
+        "https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4",
         "https://getsquire.com/discover/barbershop/mysterieux-san-jose",
         "https://mysterieuxbrand.com"
       ],
@@ -265,6 +266,17 @@
   .faq details p{padding:0 0 18px;color:var(--ink-soft);max-width:560px}
   .faq details p a{border-bottom:1px solid var(--rule)}
   @media (max-width:900px){.svc{grid-template-columns:1fr}}
+  /* reviews */
+  .reviews{background:var(--paper);border-top:1px solid var(--rule)}
+  .rev-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.4vw,20px)}
+  .rev{display:flex;flex-direction:column;justify-content:space-between;gap:22px;border:1px solid var(--rule);padding:24px 22px;background:#fff}
+  .rev .stars{color:var(--cobalt);letter-spacing:.12em;font-size:13px}
+  .rev q{display:block;font-family:var(--serif);font-size:clamp(21px,1.7vw,26px);line-height:1.15;margin-top:12px;quotes:"“" "”"}
+  .rev footer{font-size:13px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:12px}
+  .rev footer b{display:block;color:var(--ink);font-weight:600}
+  .rev footer a{border-bottom:1px solid var(--rule)}
+  .rev-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  @media (max-width:1100px){.rev-rail{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(260px,78vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.rev{scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -305,7 +317,7 @@
 </div>
 
 <div class="proof">
-  <div><b>5.0</b><span>Yelp · 188 reviews</span></div>
+  <div><b>5.0</b><span><a href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener">Yelp · 189 reviews</a></span></div>
   <div><b>4.9</b><span>Google · 84 reviews</span></div>
   <div><b>10</b><span>Barbers &amp; stylists</span></div>
   <div><b>7+</b><span>Years downtown</span></div>
@@ -470,6 +482,27 @@
     <figure><img src="images/site/cut-4.jpg" alt="Long flow cut" loading="lazy"></figure>
     <figure><img src="images/site/cut-5.jpg" alt="Swept-back cut" loading="lazy"></figure>
     <figure><img src="images/site/cut-6.jpg" alt="Slick side part" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="split-head reveal">
+    <div>
+      <p class="eyebrow"><b>★ 5.0</b> 189 reviews on Yelp</p>
+      <h2 class="h-lg">What clients <span class="fr">say</span></h2>
+    </div>
+    <a class="btn" href="https://getsquire.com/booking/book/mysterieux-san-jose" target="_blank" rel="noopener">Book your cut</a>
+  </div>
+  <div class="rev-rail reveal">
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Matty did a fantastic job with my hair today!</q></div><footer><b>Trevor N. <span style="font-weight:400;color:var(--ink-soft)">· with Matty</span></b><a href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener nofollow">Yelp · Sept 2026</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Rod and Daniel are as good as it gets.</q></div><footer><b>Sean M. <span style="font-weight:400;color:var(--ink-soft)">· with Rod &amp; Daniel</span></b><a href="https://reviews.birdeye.com/mystrieux-brand-170193385420182" target="_blank" rel="noopener nofollow">Online review · 2026</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>My barber was Jolan and his attention to detail was impeccable.</q></div><footer><b>Verified customer <span style="font-weight:400;color:var(--ink-soft)">· with Jolan</span></b><a href="https://www.loc8nearme.com/california/san-jose/myst-rieux-brand/5023165/" target="_blank" rel="noopener nofollow">Online review · July 2024</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Rod is immensely talented and detail oriented.</q></div><footer><b>Evan Y. <span style="font-weight:400;color:var(--ink-soft)">· with Rod</span></b><a href="https://www.chamberofcommerce.com/business-directory/california/san-jose/barber-shop/2013480552-mysterieux-brand" target="_blank" rel="noopener nofollow">Online review</a></footer></figure>
+    <figure class="rev"><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>If you want a proper fade he is the guy to go to.</q></div><footer><b>Verified customer <span style="font-weight:400;color:var(--ink-soft)">· with Rod</span></b><a href="https://usa-services.worldorgs.com/catalog/san-jose/barber-shop/mystrieux-brand" target="_blank" rel="noopener nofollow">Online review</a></footer></figure>
+  </div>
+  <div class="rev-links reveal">
+    <a class="btn line" href="https://www.yelp.com/biz/myst%C3%A9rieux-san-jose-4" target="_blank" rel="noopener">Read all reviews on Yelp ↗</a>
+    <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Myst%C3%A9rieux+28+N+Almaden+Ave+San+Jose" target="_blank" rel="noopener">Reviews on Google ↗</a>
   </div>
 </section>
 
